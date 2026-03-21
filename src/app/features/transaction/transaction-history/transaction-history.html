@@ -1,0 +1,43 @@
+<div class="card">
+    <p-fieldset legend="Historial de transacciones" class="p-mb-4">
+
+        <app-card>
+            <button card-end pButton label="Fondos" icon="pi pi-arrow-left" (click)="viewFunds()" severity="secondary"
+                [raised]="true"></button>
+        </app-card>
+
+        <p-table [value]="transactions" [paginator]="true" [rows]="5" [loading]="loading" responsiveLayout="scroll">
+
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Fondo</th>
+                    <th>Tipo</th>
+                    <th>Monto</th>
+                    <th>Fecha</th>
+                    <th>Notificación</th>
+                </tr>
+            </ng-template>
+
+            <ng-template pTemplate="body" let-tx>
+                <tr>
+                    <td>{{ tx.fundName }}</td>
+
+                    <td>
+                        <span [ngClass]="{
+          'text-green-500': tx.type === 'SUBSCRIPTION',
+          'text-red-500': tx.type === 'CANCEL'
+        }">
+                            {{ tx.type }}
+                        </span>
+                    </td>
+
+                    <td>{{ tx.amount | currency:'COP' }}</td>
+                    <td>{{ tx.date | date:'short' }}</td>
+                    <td>{{ tx.notificationMethod }}</td>
+                </tr>
+            </ng-template>
+
+        </p-table>
+
+    </p-fieldset>
+</div>

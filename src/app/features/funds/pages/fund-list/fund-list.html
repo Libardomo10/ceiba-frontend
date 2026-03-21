@@ -1,0 +1,67 @@
+<div class="card">
+    <p-fieldset legend="Fondos disponibles" class="p-mb-4">
+
+        <app-card>
+            <button card-end pButton icon="pi pi-arrow-right" label="Historial" (click)="viewTransactionHistory()"
+                severity="secondary" [raised]="true"></button>
+        </app-card>
+
+        <!-- Lista -->
+        <p-table [value]="funds" [loading]="loading" [paginator]="true" [rows]="5" responsiveLayout="scroll">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Monto mínimo</th>
+                    <th>Acción</th>
+                </tr>
+            </ng-template>
+
+            <ng-template pTemplate="body" let-fund>
+                <tr>
+                    <td>{{ fund.name }}</td>
+                    <td>{{ fund.category }}</td>
+                    <td>{{ fund.minAmount | currency:'COP' }}</td>
+                    <td class="card flex flex-wrap gap-4 justify-center">
+                        <button pButton label="Suscribirse" (click)="openModal(fund)">
+                        </button>
+
+                        <button pButton label="Cancelar" severity="danger" (click)="cancel(fund)">
+                        </button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+
+    </p-fieldset>
+</div>
+
+<p-dialog header="Suscribirse al fondo" [(visible)]="displayModal" [modal]="true" [style]="{ width: '400px' }">
+    <form [formGroup]="form">
+
+        @if (selectedFund) {
+        <div class="flex flex-column gap-3" style="overflow: visible">
+
+            <div>
+                <label>Monto</label>
+                <p-inputNumber formControlName="amount" mode="currency"
+                    currency="COP">
+                </p-inputNumber>
+            </div>
+
+            <div>
+                <label>Notificación</label>
+                <p-select [options]="notificationOptions" formControlName="notification" appendTo="body">
+                </p-select>
+            </div>
+
+            <button pButton label="Confirmar" (click)="subscribeToFund()">
+            </button>
+
+        </div>
+        }
+
+    </form>
+</p-dialog>
+
+<p-toast />
